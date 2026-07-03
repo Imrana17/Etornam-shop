@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Details - Etornam's Collections | Premium Fashion</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .header-scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        /* Cart Badge pulse */
+        @keyframes pulse-badge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+        .animate-pulse-badge {
+            animation: pulse-badge 0.3s ease;
+        }
+        
+        /* Notification toast */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+            to { opacity: 1; transform: translateX(-50%) translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.4s ease forwards;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2e7d32;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #1b5e20;
+        }
+        
+        /* Cart modal */
+        .cart-modal {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(100%);
+        }
+        .cart-modal.active {
+            transform: translateX(0);
+        }
+        .cart-overlay {
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            transition: all 0.3s ease;
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-top {
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* Detail zoom effect */
+        .image-container img {
+            transition: transform 0.5s ease;
+        }
+        .image-container:hover img {
+            transform: scale(1.04);
+        }
+        
+        /* Product card hover in related section */
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Size active state */
+        .size-btn.active {
+            border-color: #2e7d32;
+            background-color: #f0fdf4;
+            color: #166534;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 pt-20">
+
+<!-- ==================== HEADER ==================== -->
+<header id="header" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-transparent transition-all duration-300 header-scrolled">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-2 font-playfair text-xl sm:text-2xl font-bold text-gray-900 flex-shrink-0">
+            <i class="fas fa-crown text-green-700 text-2xl"></i>
+           <span>Etornam's</span>
+            <span class="text-xs mt-2">Girly &amp; Men's</span>
+            <span class="text-xs font-normal text-gray-500 tracking-wider hidden sm:inline mt-2">Collection</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-8">
+            <a href="index.html" class="text-gray-600 hover:text-green-700 font-medium transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-green-700 after:transition-all hover:after:w-full">Home</a>
+            <a href="products.html" class="text-gray-600 hover:text-green-700 font-medium transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-green-700 after:transition-all hover:after:w-full">Shop</a>
+            <a href="index.html#about" class="text-gray-600 hover:text-green-700 font-medium transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-green-700 after:transition-all hover:after:w-full">About</a>
+            <a href="index.html#contact" class="text-gray-600 hover:text-green-700 font-medium transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-green-700 after:transition-all hover:after:w-full">Contact</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-3 flex-shrink-0">
+            <button id="cartBtn" class="relative p-2 rounded-full hover:bg-green-50 transition-colors text-gray-700 hover:text-green-700">
+                <i class="fas fa-shopping-bag text-xl"></i>
+                <span id="cartCount" class="absolute -top-1 -right-1 bg-green-700 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+            </button>
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors text-gray-700">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden mobile-menu">
+        <div class="px-4 py-4 space-y-3">
+            <a href="index.html" class="block text-gray-700 hover:text-green-700 font-medium transition-colors py-2 border-b border-gray-100">Home</a>
+            <a href="products.html" class="block text-gray-700 hover:text-green-700 font-medium transition-colors py-2 border-b border-gray-100">Shop</a>
+            <a href="index.html#about" class="block text-gray-700 hover:text-green-700 font-medium transition-colors py-2 border-b border-gray-100">About</a>
+            <a href="index.html#contact" class="block text-gray-700 hover:text-green-700 font-medium transition-colors py-2">Contact</a>
+        </div>
+    </div>
+</header>
+
+<!-- ==================== BREADCRUMBS ==================== -->
+<section class="py-4 bg-white border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <nav class="flex text-xs sm:text-sm font-medium text-gray-500 gap-2 items-center flex-wrap" id="breadcrumbs">
+            <a href="index.html" class="hover:text-green-700 transition-colors">Home</a>
+            <i class="fas fa-chevron-right text-[10px]"></i>
+            <a href="products.html" class="hover:text-green-700 transition-colors">Shop</a>
+            <i class="fas fa-chevron-right text-[10px]"></i>
+            <span id="breadcrumbCategory" class="capitalize">Category</span>
+            <i class="fas fa-chevron-right text-[10px]"></i>
+            <span id="breadcrumbName" class="text-gray-900 truncate max-w-[150px] sm:max-w-xs">Product Details</span>
+        </nav>
+    </div>
+</section>
+
+<!-- ==================== PRODUCT DETAILS CONTAINER ==================== -->
+<section class="py-8 sm:py-12" id="mainDetailSection">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div id="productDetailContainer">
+            <!-- Loading Indicator -->
+            <div class="text-center py-20 text-gray-500">
+                <i class="fas fa-spinner fa-spin text-3xl mb-4 text-green-700"></i>
+                <p>Loading product details...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ==================== RELATED PRODUCTS ==================== -->
+<section class="py-12 bg-white border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <h2 class="font-playfair text-2xl md:text-3xl font-bold mb-8 text-gray-900 relative inline-block after:content-[''] after:absolute after:bottom-[-6px] after:left-0 after:w-12 after:h-1 after:bg-green-700 after:rounded-full">
+            Related Products
+        </h2>
+        <div id="relatedProductsContainer" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+            <!-- Rendered by JavaScript -->
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-gray-900 text-gray-300 pt-12 pb-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-gray-800">
+            <!-- Brand -->
+            <div>
+                <div class="flex items-center gap-2 font-playfair text-xl font-bold text-white mb-4">
+                    <i class="fas fa-crown text-green-600"></i>
+                   <span>Etornam's</span>
+            <span class="text-xs mt-2">Girly &amp; Men's</span>
+            <span class="text-xs font-normal text-gray-500 tracking-wider hidden sm:inline mt-2">Collection</span>
+                </div>
+                <p class="text-sm">Premium fashion for the modern individual. Elevate your style with our curated collections.</p>
+                <div class="flex gap-3 mt-4">
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-green-700 transition-colors"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-green-400 transition-colors">Home</a></li>
+                    <li><a href="products.html" class="hover:text-green-400 transition-colors">Shop</a></li>
+                    <li><a href="index.html#about" class="hover:text-green-400 transition-colors">About</a></li>
+                    <li><a href="index.html#contact" class="hover:text-green-400 transition-colors">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Customer Service -->
+            <div>
+                <h4 class="text-white font-semibold mb-4">Customer Service</h4>
+                <ul class="space-y-2 text-sm">
+                    
+                    <li><a href="#" class="hover:text-green-400 transition-colors">Returns & Exchanges</a></li>
+                    <li><a href="#" class="hover:text-green-400 transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-green-400 transition-colors">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            
+           
+        </div>
+        
+        <!-- Bottom -->
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 pt-6 text-sm">
+            <p>&copy; 2026 Etornam's Girly & Men's Collections. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- ==================== CART MODAL ==================== -->
+<div id="cartOverlay" class="fixed inset-0 bg-black/50 z-[999] cart-overlay"></div>
+<div id="cartModal" class="fixed top-0 right-0 bottom-0 w-full sm:w-[420px] bg-white z-[1000] cart-modal shadow-2xl flex flex-col">
+    <!-- Header -->
+    <div class="flex justify-between items-center p-4 sm:p-6 border-b border-gray-200">
+        <h3 class="text-xl font-bold flex items-center gap-2">
+            <i class="fas fa-shopping-bag text-green-700"></i>
+            Your Cart
+        </h3>
+        <button id="cartClose" class="p-2 rounded-full hover:bg-gray-100 transition-colors text-gray-500">
+            <i class="fas fa-times text-xl"></i>
+        </button>
+    </div>
+    
+    <!-- Body -->
+    <div id="cartItems" class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <!-- Rendered by JavaScript -->
+    </div>
+    
+    <!-- Footer -->
+    <div class="p-4 sm:p-6 border-t border-gray-200 bg-gray-50">
+        <div class="space-y-2 mb-4">
+            <div class="flex justify-between text-sm">
+                <span>Subtotal</span>
+                <span id="cartTotal" class="font-semibold">0.00 cedis</span>
+            </div>
+            <div class="flex justify-between text-lg font-bold border-t border-gray-200 pt-2">
+                <span>Total</span>
+                <span id="cartGrandTotal" class="text-green-700">0.00 cedis</span>
+            </div>
+        </div>
+        <button id="checkoutBtn" class="w-full bg-[#25D366] text-white py-3 rounded-lg font-bold text-lg flex items-center justify-center gap-2 transition-all hover:bg-[#128C7E] hover:scale-[1.02]">
+            <i class="fab fa-whatsapp"></i>
+            Checkout via WhatsApp
+        </button>
+        <p class="text-xs text-gray-500 text-center mt-2">
+            <i class="fas fa-info-circle"></i>
+            Delivery will be priced based on location
+        </p>
+    </div>
+</div>
+
+<!-- ==================== SCROLL TO TOP ==================== -->
+<button id="scrollTop" class="fixed bottom-6 right-6 w-12 h-12 bg-green-700 text-white rounded-full shadow-lg hover:bg-green-800 transition-all hover:-translate-y-1 scroll-top flex items-center justify-center z-50">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script src="products.js"></script>
+<script src="cart.js"></script>
+<script>
+    // DOM Elements
+    const productDetailContainer = document.getElementById('productDetailContainer');
+    const breadcrumbCategory = document.getElementById('breadcrumbCategory');
+    const breadcrumbName = document.getElementById('breadcrumbName');
+    
+    const cartBtn = document.getElementById('cartBtn');
+    const cartModal = document.getElementById('cartModal');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartClose = document.getElementById('cartClose');
+    const cartItems = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartGrandTotal = document.getElementById('cartGrandTotal');
+    const cartCount = document.getElementById('cartCount');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const scrollTopBtn = document.getElementById('scrollTop');
+    const relatedProductsContainer = document.getElementById('relatedProductsContainer');
+
+    // Cart Instance
+    const cart = new Cart();
+
+    // Active product details
+    let product = null;
+    let selectedQuantity = 1;
+    let selectedSize = 'M';
+
+    // Parse URL parameter to load product
+    function loadProductDetails() {
+        const params = new URLSearchParams(window.location.search);
+        const idParam = params.get('id');
+        
+        if (!idParam) {
+            renderError('Product ID is missing.');
+            return;
+        }
+
+        const parsedId = parseInt(idParam);
+        product = products.find(p => p.id === parsedId);
+
+        if (!product) {
+            renderError('Product not found in our catalog.');
+            return;
+        }
+
+        // Update breadcrumbs
+        breadcrumbCategory.textContent = product.category || 'Uncategorized';
+        breadcrumbCategory.setAttribute('href', `products.html?category=${product.category}`);
+        breadcrumbName.textContent = product.name;
+
+        // Render main layout
+        productDetailContainer.innerHTML = `
+            <div class="grid md:grid-cols-2 gap-8 md:gap-12 bg-white rounded-2xl p-4 sm:p-8 shadow-sm border border-gray-100">
+                <!-- Left: Image Container -->
+                <div class="image-container overflow-hidden rounded-xl border border-gray-100 flex items-center justify-center bg-gray-50 h-[320px] sm:h-[450px]">
+                    <img 
+                        src="${product.image}" 
+                        alt="${product.name}" 
+                        class="w-full h-full object-cover"
+                        onerror="this.src='https://via.placeholder.com/500x500/2e7d32/ffffff?text=No+Image'"
+                    />
+                </div>
+
+                <!-- Right: Details Container -->
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <!-- Category badge -->
+                        <span class="inline-block bg-green-50 text-green-700 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">
+                            ${product.category || 'Uncategorized'}
+                        </span>
+                        
+                        <!-- Name & Wishlist -->
+                        <div class="flex justify-between items-start gap-4">
+                            <h1 class="font-playfair text-2xl sm:text-3xl font-bold text-gray-900 leading-tight">
+                                ${product.name}
+                            </h1>
+                           
+                        </div>
+
+                      
+
+                        <!-- Price -->
+                        <p class="text-green-700 font-extrabold text-2xl sm:text-3xl mt-4">
+                            ${product.price} cedis
+                        </p>
+
+                        <!-- Description -->
+                        <div class="mt-4 border-t border-gray-100 pt-4">
+                            <h4 class="text-sm font-bold text-gray-800">Description</h4>
+                            <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                                ${product.description || 'No detailed description available for this premium selection.'}
+                            </p>
+                        </div>
+
+                       
+                       
+                        </div>
+                    </div>
+
+                    <!-- Action buttons -->
+                    <div class="mt-8 grid sm:grid-cols-2 gap-3 border-t border-gray-100 pt-6">
+                        <button 
+                            onclick="addToCartDetails()"
+                            class="bg-green-700 text-white py-3.5 px-6 rounded-xl font-bold text-base hover:bg-green-800 transition-all hover:scale-[1.02] flex items-center justify-center gap-2 hover:shadow-lg hover:shadow-green-700/25"
+                        >
+                            <i class="fas fa-shopping-bag"></i>
+                            Add to Cart
+                        </button>
+                        
+                        <button 
+                            onclick="orderViaWhatsAppDetails()"
+                            class="bg-[#25D366] text-white py-3.5 px-6 rounded-xl font-bold text-base hover:bg-[#128C7E] transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+                        >
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            Order via WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        renderRelatedProducts();
+    }
+
+    // Render Error Message
+    function renderError(message) {
+        productDetailContainer.innerHTML = `
+            <div class="text-center py-16 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                <i class="fas fa-exclamation-triangle text-5xl text-red-500 mb-4"></i>
+                <h3 class="text-xl font-bold text-gray-800">Something went wrong</h3>
+                <p class="text-gray-500 mt-2">${message}</p>
+                <a href="products.html" class="mt-6 inline-flex items-center gap-2 bg-green-700 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-800 transition-colors">
+                    <i class="fas fa-arrow-left"></i> Back to Shop
+                </a>
+            </div>
+        `;
+        relatedProductsContainer.parentElement.classList.add('hidden');
+    }
+
+
+    // Add to Cart from Detail Page
+    window.addToCartDetails = function() {
+        if (!product) return;
+        cart.addItem(product.id, selectedQuantity);
+        updateCartUI();
+        showNotification(`${selectedQuantity} ${product.name} (Size ${selectedSize}) added to cart! 🛍️`);
+        
+        const badge = document.getElementById('cartCount');
+        badge.classList.add('animate-pulse-badge');
+        setTimeout(() => badge.classList.remove('animate-pulse-badge'), 300);
+    };
+
+    // Direct WhatsApp checkout for single product
+    window.orderViaWhatsAppDetails = function() {
+        if (!product) return;
+        const totalCost = product.price * selectedQuantity;
+        let msg = `Hello, I want to purchase the following item from 'Etornam's Collections':\n\n`;
+        msg += `• Name: ${product.name}\n`;
+        msg += `• Category: ${product.category || 'Uncategorized'}\n`;
+        msg += `• Selected Size: ${selectedSize}\n`;
+        msg += `• Quantity: ${selectedQuantity}\n`;
+        msg += `• Unit Price: ${product.price} cedis\n`;
+        msg += `\nTotal: ${totalCost} cedis\n\n`;
+        msg += `Delivery will be priced by the customer and agent based on location.`;
+
+        const whatsappNumber = '233544626869';
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank');
+        
+        showNotification('Launching WhatsApp... 📱');
+    };
+
+    // Render Related Products
+    function renderRelatedProducts() {
+        if (!product || !relatedProductsContainer) return;
+
+        // Fetch products in same category (exclude current product)
+        let related = products.filter(p => p.category === product.category && p.id !== product.id);
+        
+        // If not enough in same category, pad with others
+        if (related.length < 4) {
+            const others = products.filter(p => p.id !== product.id && !related.includes(p));
+            related = related.concat(others).slice(0, 4);
+        }
+
+        if (related.length === 0) {
+            relatedProductsContainer.innerHTML = `<p class="text-gray-500 text-sm">No related products found.</p>`;
+            return;
+        }
+
+        relatedProductsContainer.innerHTML = related.map(p => `
+            <div class="product-card bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100">
+                <a href="product-detail.html?id=${p.id}" class="block relative overflow-hidden h-44 sm:h-52 bg-gray-100">
+                    <img 
+                        src="${p.image}" 
+                        alt="${p.name}" 
+                        class="product-image w-full h-full object-cover"
+                        loading="lazy"
+                        onerror="this.src='https://via.placeholder.com/200x200/2e7d32/ffffff?text=No+Image'"
+                    />
+                </a>
+                <div class="p-3">
+                    <a href="product-detail.html?id=${p.id}" class="hover:text-green-700 transition-colors block">
+                        <h4 class="font-semibold text-gray-900 text-sm truncate">${p.name}</h4>
+                    </a>
+                    <p class="text-gray-500 text-xs capitalize">${p.category || 'Uncategorized'}</p>
+                    <p class="text-green-700 font-bold text-sm mt-1">${p.price} cedis</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+  
+
+    // Notification toast helper
+    function showNotification(message) {
+        const existing = document.querySelector('.notification-toast');
+        if (existing) existing.remove();
+
+        const notification = document.createElement('div');
+        notification.className = 'notification-toast fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-6 py-3 rounded-full font-medium shadow-2xl z-[9999] animate-slide-up whitespace-nowrap';
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            notification.style.opacity = '0';
+            notification.style.transform = 'translateX(-50%) translateY(20px)';
+            notification.style.transition = 'all 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+
+    // Update Cart UI
+    function updateCartUI() {
+        const count = cart.getTotalItems();
+        cartCount.textContent = count;
+        cartCount.classList.toggle('hidden', count === 0);
+    }
+
+    // Show Cart drawer
+    function showCart() {
+        const items = cart.items;
+        
+        if (items.length === 0) {
+            cartItems.innerHTML = `
+                <div class="text-center py-12 text-gray-500">
+                    <i class="fas fa-shopping-bag text-4xl opacity-30 mb-4"></i>
+                    <h4 class="font-semibold">Your cart is empty</h4>
+                    <p class="text-sm">Start shopping to add items</p>
+                </div>
+            `;
+            cartTotal.textContent = '0.00 cedis';
+            cartGrandTotal.textContent = '0.00 cedis';
+            checkoutBtn.style.display = 'none';
+        } else {
+            cartItems.innerHTML = items.map(item => `
+                <div class="flex gap-3 py-3 border-b border-gray-100">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover flex-shrink-0" onerror="this.src='https://via.placeholder.com/100x100?text=No+Image'" />
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-semibold text-sm truncate">${item.name}</h4>
+                        <p class="text-green-700 font-bold text-sm">${item.price} cedis</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" class="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors text-sm">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="font-semibold text-sm w-5 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" class="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors text-sm">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 ml-auto">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="font-bold text-sm text-green-700 flex-shrink-0">
+                        ${item.price * item.quantity} cedis
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.getTotal();
+            cartTotal.textContent = `${total} cedis`;
+            cartGrandTotal.textContent = `${total} cedis`;
+            checkoutBtn.style.display = 'block';
+        }
+        
+        cartModal.classList.add('active');
+        cartOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // Update Quantity in Cart
+    window.updateQuantity = function(productId, newQty) {
+        if (newQty <= 0) {
+            removeFromCart(productId);
+            return;
+        }
+        cart.updateQuantity(productId, newQty);
+        updateCartUI();
+        showCart();
+    };
+
+    // Remove from Cart
+    window.removeFromCart = function(productId) {
+        cart.removeItem(productId);
+        updateCartUI();
+        showCart();
+        showNotification('Item removed from cart');
+    };
+
+    // Close Cart
+    function closeCart() {
+        cartModal.classList.remove('active');
+        cartOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // Cart drawer controls
+    cartBtn.addEventListener('click', showCart);
+    cartClose.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCart();
+    });
+
+    checkoutBtn.addEventListener('click', function() {
+        const message = cart.getWhatsAppMessage();
+        const whatsappNumber = '233544626869';
+        const url = `https://wa.me/${whatsappNumber}?text=${message}`;
+        window.open(url, '_blank');
+        cart.clear();
+        updateCartUI();
+        closeCart();
+        showNotification('Order sent via WhatsApp! 📱');
+    });
+
+    // Mobile Menu
+    mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        const icon = mobileMenuBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+    // Scroll to Top & Header shadow
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
+        
+        const header = document.getElementById('header');
+        if (window.scrollY > 100) {
+            header.classList.add('header-scrolled');
+        } else {
+            header.classList.remove('header-scrolled');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initialize Page
+    loadProductDetails();
+    updateCartUI();
+</script>
+</body>
+</html>
